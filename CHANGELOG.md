@@ -5,6 +5,13 @@ deploys automatically via Vercel, so everything listed here is live.
 
 ---
 
+## 2026-12-23
+
+### Homepage counters show final numbers in the HTML
+The "By the numbers" band on the homepage counted up from 0 in the browser, so the server-rendered HTML showed `0+` for years in operation, `0+` for service lines, and `0` for panel shop bays. Crawlers and any client that does not run JavaScript therefore never saw the real figures.
+
+The HTML now includes the final values (`16+`, `6`, `4`, and `24/7`). Service lines is `6`, matching the six services on the site. Browsers that run JavaScript still count up from 0 when the band scrolls into view.
+
 ## 2026-10-02
 
 ### Storefront moved to WooCommerce's Store API — no credentials needed

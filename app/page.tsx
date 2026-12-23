@@ -198,7 +198,7 @@ export default function HomePage() {
           <Eyebrow dark>By the numbers</Eyebrow>
           <div className="mt-12 grid grid-cols-2 gap-x-8 gap-y-14 lg:grid-cols-4">
             <MetricCounter target={16} suffix="+" label="Years in operation" delay={0} />
-            <MetricCounter target={20} suffix="+" label="Service lines" delay={0.1} />
+            <MetricCounter target={6} label="Service lines" delay={0.1} />
             <MetricCounter target={4} label="Panel shop bays" delay={0.2} />
             <StaticMetric value="24/7" label="Breakdown support" />
           </div>
