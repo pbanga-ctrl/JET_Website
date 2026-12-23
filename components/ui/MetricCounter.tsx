@@ -1,11 +1,12 @@
 "use client";
 
-// Big number in the "by the numbers" stats band that counts up from 0 to
-// its target once scrolled into view, via GSAP tweening a plain JS object
-// and writing the rounded value into the DOM on every tick (GSAP can't
-// directly animate a React-rendered text node). StaticMetric below is the
+// Big number in the "by the numbers" stats band. The server-rendered HTML
+// already shows the final value so crawlers and no-JS clients read the real
+// figure. When JavaScript runs, GSAP counts up from 0 to that target once
+// the number scrolls into view, tweening a plain JS object and writing the
+// rounded value into React state on every tick. StaticMetric below is the
 // same visual treatment for a value that isn't a number to count (e.g. "24/7").
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "@/lib/gsap";
 
@@ -24,10 +25,17 @@ export function MetricCounter({
   delay?: number;
 }) {
   const numberRef = useRef<HTMLSpanElement>(null);
+  // Start at the final value so the server HTML and the first client render
+  // match. The layout effect below drops to 0 only when JavaScript runs.
+  const [display, setDisplay] = useState(target);
 
   useGSAP(() => {
     const el = numberRef.current;
     if (!el) return;
+
+    // Progressive enhancement: HTML already has the final number. Reset to
+    // 0 only in the browser, then count up when the figure is on screen.
+    setDisplay(0);
 
     const counter = { value: 0 };
     gsap.to(counter, {
@@ -36,7 +44,7 @@ export function MetricCounter({
       delay,
       ease: "power2.out",
       onUpdate: () => {
-        if (el) el.textContent = Math.round(counter.value).toString();
+        setDisplay(Math.round(counter.value));
       },
       // Don't start counting until the number is actually visible, and
       // only ever run it once even if the user scrolls back up past it.
@@ -51,7 +59,7 @@ export function MetricCounter({
   return (
     <div className="border-t border-border-dark pt-4">
       <p className={NUMBER_CLASS}>
-        <span ref={numberRef}>0</span>
+        <span ref={numberRef}>{display}</span>
         {suffix}
       </p>
       <p className="label-caps mt-3 text-on-dark-muted">{label}</p>
