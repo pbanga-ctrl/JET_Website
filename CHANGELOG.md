@@ -5,6 +5,16 @@ deploys automatically via Vercel, so everything listed here is live.
 
 ---
 
+## 2026-12-31
+
+### New Year popup
+A dismissible overlay greets visitors with the 2027 New Year animation
+(`/email/jet-new-year-2027.gif`) from 31 December 2026 through 31 January
+2027, America/Toronto time. It mounts once in the root layout, renders only
+in the browser after load, and stores dismissal in `localStorage`
+(`jet-ny-2027-dismissed`) so it does not reappear for that visitor. After
+31 January the client renders nothing, with no redeploy required.
+
 ## 2026-12-23
 
 ### Homepage counters show final numbers in the HTML

@@ -1,11 +1,12 @@
 // Root layout — wraps every route in the app. Anything rendered here
-// (fonts, Header, Footer, the cookie banner) is present on every page;
+// (fonts, Header, Footer, the cookie banner, the New Year popup) is present on every page;
 // per-page content only ever fills in `children` inside <main>.
 import type { Metadata } from "next";
 import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CookieConsentBanner } from "@/components/legal/CookieConsentBanner";
+import { NewYearPopup } from "@/components/promo/NewYearPopup";
 import { Analytics } from "@/components/analytics/Analytics";
 import { ChatWidget } from "@/components/chat/ChatWidget";
 import "./globals.css";
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="flex-1">{children}</main>
         <Footer />
         <CookieConsentBanner />
+        <NewYearPopup />
         <Analytics />
         <ChatWidget />
       </body>
