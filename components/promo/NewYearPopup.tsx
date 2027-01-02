@@ -4,9 +4,10 @@
 // snapshot is always closed, so crawlers and the first paint never see it.
 // After hydration the browser checks the America/Toronto date window in
 // lib/new-year-popup.ts and a localStorage dismissal flag, so the campaign
-// ends on its own after the end date.
+// ends on its own after the end date. Chrome is intentionally off-theme:
+// a festive navy/gold card rather than the site's square Blueprint Signal look.
 import { useCallback, useEffect, useId, useRef, useSyncExternalStore } from "react";
-import { ButtonLink } from "@/components/ui/Button";
+import Link from "next/link";
 import {
   NEW_YEAR_POPUP,
   dismissNewYearPopup,
@@ -87,7 +88,7 @@ export function NewYearPopup() {
 
   return (
     <div
-      className="fixed inset-0 z-[110] flex items-center justify-center bg-secondary/70 p-4"
+      className="ny-popup-backdrop fixed inset-0 z-[110] flex items-center justify-center p-4 backdrop-blur-[10px]"
       onClick={close}
     >
       <div
@@ -96,58 +97,84 @@ export function NewYearPopup() {
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="relative w-full max-w-[min(600px,92vw)] border border-border bg-surface shadow-[6px_6px_0_0_var(--color-border)] outline-none"
+        className="ny-popup-card relative w-full max-w-[min(600px,92vw)] overflow-hidden outline-none"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-border px-4 py-3 sm:px-5">
-          <h2
-            id={titleId}
-            className="text-[18px] font-bold leading-[1.25] sm:text-[20px]"
-            style={{ color: "#1b3c8f" }}
-          >
-            Happy New Year from JET Automation
-          </h2>
-          <button
-            ref={closeRef}
-            type="button"
-            onClick={close}
-            aria-label="Close"
-            className="shrink-0 text-on-surface-muted transition-colors hover:text-on-surface"
-          >
-            <svg
-              viewBox="0 0 20 20"
-              className="h-5 w-5"
-              fill="none"
+        <div className="ny-popup-accents" aria-hidden="true">
+          <span className="ny-sparkle ny-sparkle-a" />
+          <span className="ny-sparkle ny-sparkle-b" />
+          <span className="ny-sparkle ny-sparkle-c" />
+          <span className="ny-sparkle ny-sparkle-d" />
+          <span className="ny-confetti ny-confetti-a" />
+          <span className="ny-confetti ny-confetti-b" />
+          <span className="ny-confetti ny-confetti-c" />
+          <svg className="ny-gear ny-gear-tl" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="3.2" stroke="currentColor" strokeWidth="1.4" />
+            <path
+              d="M12 3.2v2.2M12 18.6v2.2M3.2 12h2.2M18.6 12h2.2M5.8 5.8l1.6 1.6M16.6 16.6l1.6 1.6M18.2 5.8l-1.6 1.6M7.4 16.6l-1.6 1.6"
               stroke="currentColor"
-              strokeWidth="1.75"
-              aria-hidden
-            >
-              <path d="M5 5l10 10M15 5L5 15" strokeLinecap="round" />
-            </svg>
-          </button>
+              strokeWidth="1.4"
+              strokeLinecap="round"
+            />
+          </svg>
+          <svg className="ny-gear ny-gear-br" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="3.2" stroke="currentColor" strokeWidth="1.4" />
+            <path
+              d="M12 3.2v2.2M12 18.6v2.2M3.2 12h2.2M18.6 12h2.2M5.8 5.8l1.6 1.6M16.6 16.6l1.6 1.6M18.2 5.8l-1.6 1.6M7.4 16.6l-1.6 1.6"
+              stroke="currentColor"
+              strokeWidth="1.4"
+              strokeLinecap="round"
+            />
+          </svg>
         </div>
 
-        {/* Plain <img>: Next/Image would re-encode the GIF and freeze the animation. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={NEW_YEAR_POPUP.gifSrc}
-          alt={NEW_YEAR_POPUP.gifAlt}
-          width={NEW_YEAR_POPUP.gifWidth}
-          height={NEW_YEAR_POPUP.gifHeight}
-          loading="lazy"
-          decoding="async"
-          className="h-auto w-full"
-        />
-
-        <div className="flex justify-center px-4 py-4 sm:px-5">
-          <ButtonLink
-            href="/services"
-            variant="secondary"
-            className="px-4 py-2 text-[11px] sm:px-5 sm:py-2.5"
-            onClick={close}
+        <button
+          ref={closeRef}
+          type="button"
+          onClick={close}
+          aria-label="Close"
+          className="ny-popup-close absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center text-white"
+        >
+          <svg
+            viewBox="0 0 20 20"
+            className="h-4 w-4"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            aria-hidden
           >
-            Explore our services
-          </ButtonLink>
+            <path d="M5 5l10 10M15 5L5 15" strokeLinecap="round" />
+          </svg>
+        </button>
+
+        <div className="relative px-4 pb-5 pt-6 sm:px-6 sm:pb-6 sm:pt-7">
+          <p className="ny-popup-eyebrow pr-10 text-center">Happy New Year</p>
+          <h2
+            id={titleId}
+            className="mt-2 px-2 text-center text-[20px] font-bold leading-[1.25] text-white sm:text-[24px]"
+          >
+            Cheers to 2027 from JET Automation
+          </h2>
+
+          <div className="ny-popup-frame mt-4">
+            {/* Plain <img>: Next/Image would re-encode the GIF and freeze the animation. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={NEW_YEAR_POPUP.gifSrc}
+              alt={NEW_YEAR_POPUP.gifAlt}
+              width={NEW_YEAR_POPUP.gifWidth}
+              height={NEW_YEAR_POPUP.gifHeight}
+              loading="lazy"
+              decoding="async"
+              className="ny-popup-gif h-auto w-full"
+            />
+          </div>
+
+          <div className="mt-5 flex justify-center">
+            <Link href="/services" className="ny-popup-cta" onClick={close}>
+              Explore our services
+            </Link>
+          </div>
         </div>
       </div>
     </div>

@@ -15,6 +15,10 @@ in the browser after load, and stores dismissal in `localStorage`
 (`jet-ny-2027-dismissed`) so it does not reappear for that visitor. After
 31 January the client renders nothing, with no redeploy required.
 
+The card uses a navy-to-royal gradient, gold accents, and a blurred
+backdrop so the holiday greeting reads as its own moment rather than
+another site panel.
+
 ## 2026-12-23
 
 ### Homepage counters show final numbers in the HTML
