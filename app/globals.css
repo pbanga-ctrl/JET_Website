@@ -204,6 +204,170 @@ body {
 }
 
 /* ==========================================================================
+   New Year popup — festive chrome, intentionally distinct from the site's
+   square Blueprint Signal cards. The global `* { border-radius: 0 !important }`
+   reset is overridden only inside this overlay.
+   ========================================================================== */
+
+.ny-popup-backdrop {
+  background: rgb(6 12 32 / 0.62);
+}
+
+.ny-popup-card {
+  background: linear-gradient(160deg, #0b1a44 0%, #1b3c8f 100%);
+  border: 1px solid #f5b83d;
+  box-shadow:
+    0 24px 60px rgb(6 12 32 / 0.5),
+    0 0 0 1px rgb(245 184 61 / 0.35),
+    0 0 28px rgb(245 184 61 / 0.28);
+  border-radius: 20px !important;
+}
+
+.ny-popup-close {
+  background: rgb(255 255 255 / 0.14);
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 9999px !important;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+.ny-popup-close:hover,
+.ny-popup-close:focus-visible {
+  background: rgb(255 255 255 / 0.24);
+  border-color: #f5b83d;
+}
+.ny-popup-close:focus-visible {
+  outline: 2px solid #f5b83d;
+  outline-offset: 2px;
+}
+
+.ny-popup-eyebrow {
+  color: #f5b83d;
+  font-family: var(--font-mono-ui);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.ny-popup-frame {
+  padding: 6px;
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 14px !important;
+}
+.ny-popup-gif {
+  display: block;
+  border-radius: 10px !important;
+}
+
+.ny-popup-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 22px;
+  background: #f5b83d;
+  color: #0b1a44;
+  font-family: var(--font-mono-ui);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 9999px !important;
+  box-shadow: 0 8px 18px rgb(6 12 32 / 0.28);
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+.ny-popup-cta:hover,
+.ny-popup-cta:focus-visible {
+  background: #ffd36a;
+}
+.ny-popup-cta:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.ny-popup-accents {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+
+.ny-sparkle,
+.ny-confetti {
+  position: absolute;
+  background: #f5b83d;
+}
+.ny-sparkle {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px !important;
+  box-shadow: 0 0 6px rgb(245 184 61 / 0.8);
+  animation: ny-twinkle 2.4s ease-in-out infinite;
+}
+.ny-sparkle-a { top: 18px; left: 18px; }
+.ny-sparkle-b { top: 28px; left: 32px; width: 3px; height: 3px; animation-delay: 0.4s; }
+.ny-sparkle-c { bottom: 22px; left: 20px; animation-delay: 0.8s; }
+.ny-sparkle-d { bottom: 36px; right: 22px; width: 4px; height: 4px; animation-delay: 1.2s; }
+
+.ny-confetti {
+  width: 6px;
+  height: 3px;
+  border-radius: 1px !important;
+  opacity: 0.85;
+  animation: ny-drift 3.2s ease-in-out infinite;
+}
+.ny-confetti-a { top: 46px; right: 52px; transform: rotate(28deg); }
+.ny-confetti-b { top: 58px; left: 44px; transform: rotate(-18deg); animation-delay: 0.6s; }
+.ny-confetti-c { bottom: 48px; right: 40px; transform: rotate(42deg); animation-delay: 1.1s; }
+
+.ny-gear {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  color: rgb(245 184 61 / 0.7);
+}
+.ny-gear-tl { top: 14px; left: 46px; }
+.ny-gear-br { right: 16px; bottom: 14px; }
+
+@keyframes ny-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+@keyframes ny-drift {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 3px;
+  }
+}
+
+@media (max-width: 420px) {
+  .ny-popup-card {
+    border-radius: 16px !important;
+  }
+  .ny-gear-tl {
+    left: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ny-sparkle,
+  .ny-confetti {
+    animation: none;
+    opacity: 0.8;
+  }
+}
+
+/* ==========================================================================
    View Transitions — directional nav slides + header anchoring
 
    Driven by React's <ViewTransition> (wrapped by components/ui/PageTransition.tsx,
